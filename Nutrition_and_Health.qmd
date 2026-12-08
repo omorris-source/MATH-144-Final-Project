@@ -1,0 +1,44 @@
+---
+title: "Math-144 Final Project"
+author: "Owen Morris"
+format: pdf
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(ggplot2)
+library(dplyr)
+```
+
+```{r load_data}
+data <- read.csv("healthy_diet_calorie_intake.csv")
+```
+
+```{r cleaning}
+data %>% 
+  count(Age) %>% 
+  filter(n > 1)
+```
+
+```{r histograms}
+ggplot(data, aes(BMI)) + geom_histogram()
+ggplot(data, aes(Weight_kg)) + geom_histogram()
+ggplot(data, aes(Age)) + geom_histogram()
+ggplot(data, aes(Height_cm)) + geom_histogram()
+```
+
+```{r boxplots}
+ggplot(data, aes(BMI)) + geom_boxplot()
+ggplot(data, aes(Weight_kg)) + geom_boxplot()
+ggplot(data, aes(Age)) + geom_boxplot()
+ggplot(data, aes(Height_cm)) + geom_boxplot()
+```
+
+```{r linearModels}
+ggplot(data, aes(x = Height_cm, y = Daily_Calorie_Requirement)) +
+  geom_point()
+height_calories <- lm(Height_cm ~ Daily_Calorie_Requirement, data = data)
+summary(height_calories)
+plot(height_calories)
+```
